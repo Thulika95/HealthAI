@@ -1,0 +1,56 @@
+# =====================================================================
+# HealthAI .gitignore
+# Principle: commit source code and templates. Never commit secrets,
+# personal data, uploads, local environments, caches or backups.
+# =====================================================================
+
+# --- Python bytecode and tool caches ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments (recreated from requirements.txt) ---
+.venv/
+venv/
+env/
+
+# --- Secrets and local configuration ---
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# --- Local databases (may contain personal health data) ---
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# --- Documents and uploaded reports (never commit; no exceptions, even in docs/) ---
+uploads/
+reports/
+*.pdf
+*.docx
+
+# --- Backups, temporary files and merge leftovers ---
+*.bak
+*.orig
+*.rej
+*.tmp
+*.swp
+*~
+HealthAI_backup_*/
+HealthAI_backups/
+
+# --- Logs ---
+*.log
+
+# --- Editor and OS files ---
+.vscode/
+.idea/
+.DS_Store
+desktop.ini

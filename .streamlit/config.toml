@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#0E9F8E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF6FB"
+textColor = "#1F2937"
+font = "sans serif"
+
+[server]
+# Only accept connections from this computer (health data stays private).
+address = "localhost"
+# Upload limit in MB (matches MAX_UPLOAD_MB default).
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
