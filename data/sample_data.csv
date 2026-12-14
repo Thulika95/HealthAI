@@ -1,0 +1,31 @@
+id,record_date,category,title,measurement_name,measurement_value,measurement_unit
+1,2026-09-05,Vitals,Morning check (sample),Weight,72.4,kg
+2,2026-09-12,Vitals,Morning check (sample),Weight,72.1,kg
+3,2026-09-19,Vitals,Morning check (sample),Weight,71.8,kg
+4,2026-09-26,Vitals,Morning check (sample),Weight,71.9,kg
+5,2026-10-03,Vitals,Morning check (sample),Weight,71.5,kg
+6,2026-10-10,Vitals,Morning check (sample),Weight,71.2,kg
+7,2026-10-17,Vitals,Morning check (sample),Weight,71.4,kg
+8,2026-10-24,Vitals,Morning check (sample),Weight,71.0,kg
+9,2026-10-31,Vitals,Morning check (sample),Weight,70.8,kg
+10,2026-11-07,Vitals,Morning check (sample),Weight,70.9,kg
+11,2026-11-14,Vitals,Morning check (sample),Weight,70.5,kg
+12,2026-11-21,Vitals,Morning check (sample),Weight,70.3,kg
+13,2026-11-28,Vitals,Morning check (sample),Weight,70.4,kg
+14,2026-12-05,Vitals,Morning check (sample),Weight,70.1,kg
+15,2026-09-06,Vitals,Pulse reading (sample),Resting pulse,68,bpm
+16,2026-10-04,Vitals,Pulse reading (sample),Resting pulse,66,bpm
+17,2026-11-01,Vitals,Pulse reading (sample),Resting pulse,67,bpm
+18,2026-11-29,Vitals,Pulse reading (sample),Resting pulse,65,bpm
+19,2026-09-08,Exercise,Evening walk (sample),Steps,6500,count
+20,2026-09-22,Exercise,Evening walk (sample),Steps,7200,count
+21,2026-10-06,Exercise,Evening walk (sample),Steps,8100,count
+22,2026-10-20,Exercise,Evening walk (sample),Steps,7600,count
+23,2026-11-03,Exercise,Evening walk (sample),Steps,9000,count
+24,2026-11-17,Exercise,Evening walk (sample),Steps,8800,count
+25,2026-12-01,Exercise,Evening walk (sample),Steps,,count
+26,2026-09-15,Lab Result,Routine blood test (sample),Fasting glucose,92,mg/dL
+27,2026-11-15,Lab Result,Routine blood test (sample),Fasting glucose,90,mg/dL
+28,2026-10-12,Appointment,Check-up visit (sample),,,
+29,2026-11-20,Medication Note,Reminder to refill supply (sample),,,
+30,2026-12-03,Symptom Diary,Tired afternoon note (sample),,,

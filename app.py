@@ -1,101 +1,69 @@
-"""HealthAI entry point.
+"""HealthAI home dashboard: summary cards, recent records and a feature overview."""
 
-Temporary version: a setup self-check page. It confirms that the virtual
-environment, dependencies, folders and configuration are working. It is NOT
-the real dashboard; that replaces this file later in the MVP.
-"""
-
-import os
-import sys
-from importlib import import_module, metadata
-from pathlib import Path
-
-import pandas as pd
 import streamlit as st
-from dotenv import load_dotenv
 
-# Project root = the folder containing this file. Using an absolute path
-# means the app works no matter which directory it is launched from.
-PROJECT_ROOT = Path(__file__).resolve().parent
-
-# Load variables from .env if present. Returns False (no error) when absent.
-load_dotenv(PROJECT_ROOT / ".env")
-
-REQUIRED_FOLDERS = ["pages", "database", "services", "utils", "data", "tests", "docs"]
-
-# (name used by pip, name used in "import ...")
-REQUIRED_PACKAGES = [
-    ("streamlit", "streamlit"),
-    ("pandas", "pandas"),
-    ("plotly", "plotly"),
-    ("pypdf", "pypdf"),
-    ("python-docx", "docx"),
-    ("python-dotenv", "dotenv"),
-]
+from database import db
+from services import analytics_service as analytics
+from utils.helpers import records_to_dataframe
+from utils.ui import ensure_database, setup_page, show_disclaimer
 
 
-def check_package(distribution_name: str, module_name: str) -> tuple[str, str]:
-    """Try to import a package and read its installed version.
-
-    Args:
-        distribution_name: Name used by pip (e.g. "python-docx").
-        module_name: Name used in Python imports (e.g. "docx").
-
-    Returns:
-        (version, status). Status is "OK" or an explanation of the failure.
-    """
-    try:
-        import_module(module_name)
-        return metadata.version(distribution_name), "OK"
-    except (ImportError, metadata.PackageNotFoundError) as error:
-        return "-", f"FAILED: {error}"
-
-
-def check_folders() -> list[dict]:
-    """Return a row for each required folder showing whether it exists."""
-    return [
-        {"Folder": name, "Status": "OK" if (PROJECT_ROOT / name).is_dir() else "MISSING"}
-        for name in REQUIRED_FOLDERS
-    ]
+def render_overview() -> None:
+    """Honest feature overview: says which parts exist and which are still to come."""
+    st.subheader("What you can do here")
+    first, second, third, fourth = st.columns(4)
+    first.markdown("**📋 Health Records**\n\nAdd, edit and delete your own records. *Available.*")
+    second.markdown(
+        "**📊 Health Analytics**\n\nStatistics and charts from your records or clearly labelled "
+        "sample data. *Available.*"
+    )
+    third.markdown("**🤖 Health Assistant**\n\nEducational questions and answers. *Not built yet.*")
+    fourth.markdown("**📄 Medical Reports**\n\nPDF and DOCX text extraction. *Not built yet.*")
+    st.caption("Use the sidebar on the left to open a section.")
 
 
 def main() -> None:
-    """Render the setup self-check page."""
-    st.set_page_config(page_title="HealthAI", page_icon="🩺", layout="wide")
-
+    """Build the dashboard page."""
+    setup_page("Dashboard", "🩺")
     st.title("🩺 HealthAI – Intelligent Healthcare Assistant")
-    st.caption("Temporary setup check. The real dashboard replaces this page next.")
-
-    st.warning(
-        "**Educational use only.** HealthAI does not diagnose, treat or prescribe "
-        "and is not a substitute for professional medical advice. In an emergency, "
-        "contact your local emergency services immediately."
+    st.caption(
+        "Educational health information and personal record keeping. "
+        "Everything is stored in a local file on this computer."
     )
+    show_disclaimer()
+    ensure_database()
 
-    package_rows = []
-    for distribution_name, module_name in REQUIRED_PACKAGES:
-        version, status = check_package(distribution_name, module_name)
-        package_rows.append({"Package": distribution_name, "Version": version, "Status": status})
-    folder_rows = check_folders()
+    try:
+        records = db.list_records()
+    except db.DatabaseError as error:
+        st.error(str(error))
+        return
 
-    left, middle, right = st.columns(3)
-    left.metric("Python", sys.version.split()[0])
-    middle.metric("AI provider (from .env)", os.getenv("AI_PROVIDER", "fallback"))
-    right.metric("Virtual env active", "Yes" if sys.prefix != sys.base_prefix else "No")
+    frame = analytics.records_to_frame(records)
+    stats = analytics.summary_stats(frame)
 
-    st.subheader("Installed packages")
-    st.dataframe(pd.DataFrame(package_rows), hide_index=True, width="stretch")
+    first, second, third, fourth = st.columns(4)
+    first.metric("Saved records", stats["total_records"])
+    second.metric("Categories used", stats["categories_used"])
+    third.metric("Records in last 30 days", stats["records_last_30_days"])
+    fourth.metric("Latest record date", str(stats["latest_date"]) if stats["latest_date"] else "-")
 
-    st.subheader("Project folders")
-    st.dataframe(pd.DataFrame(folder_rows), hide_index=True, width="stretch")
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Recent records")
+        if records:
+            st.dataframe(records_to_dataframe(records[:5]), hide_index=True, width="stretch")
+        else:
+            st.info("No records yet. Open **Health Records** in the sidebar to add your first one.")
+    with right:
+        st.subheader("Records by category")
+        figure = analytics.category_bar_figure(frame)
+        if figure is not None:
+            st.plotly_chart(figure, width="stretch", key="dashboard_category_chart")
+        else:
+            st.info("Charts appear here once you have saved records. Try the sample data on the Analytics page.")
 
-    problems = [r for r in package_rows if r["Status"] != "OK"] + [
-        r for r in folder_rows if r["Status"] != "OK"
-    ]
-    if problems:
-        st.error("Setup problems found. See the tables above.")
-    else:
-        st.success("Environment checks passed: packages import and folders exist.")
+    render_overview()
 
 
 main()
