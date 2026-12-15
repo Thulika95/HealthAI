@@ -18,7 +18,7 @@ def render_overview() -> None:
         "sample data. *Available.*"
     )
     third.markdown("**🤖 Health Assistant**\n\nEducational questions and answers. *Not built yet.*")
-    fourth.markdown("**📄 Medical Reports**\n\nPDF and DOCX text extraction. *Not built yet.*")
+    fourth.markdown("**📄 Medical Reports**\n\nPDF and DOCX text extraction. *Available.*")
     st.caption("Use the sidebar on the left to open a section.")
 
 
