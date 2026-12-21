@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "note": "General educational summaries written for HealthAI from widely published public-health guidance. They have NOT been reviewed by a clinician, may not suit every person or country, and are not medical advice.",
+    "reviewed_by_clinician": false
+  },
+  "topics": [
+    {
+      "id": "sleep",
+      "title": "Sleep",
+      "keywords": ["sleep", "sleeping", "insomnia", "bedtime", "sleepy", "nap", "naps"],
+      "summary": "Sleep gives the body and brain time to recover. Many health organisations suggest that most adults need about 7 or more hours of sleep a night, but individual needs vary and change with age.",
+      "points": [
+        "Keep regular times for going to bed and waking up.",
+        "Keep the bedroom dark, quiet and comfortable.",
+        "Limit caffeine in the afternoon and evening, and avoid large meals close to bedtime.",
+        "Try to switch off screens for a while before sleep."
+      ],
+      "when_to_seek_care": "Talk to a healthcare professional if you regularly cannot sleep, feel very sleepy in the daytime, or if someone notices that you snore loudly or pause breathing during sleep."
+    },
+    {
+      "id": "physical-activity",
+      "title": "Physical activity",
+      "keywords": ["exercise", "exercising", "physical activity", "workout", "fitness", "active lifestyle", "walking"],
+      "summary": "Regular physical activity supports heart health, mood, muscles and bones, and a healthy weight. Guidelines such as those from the World Health Organization suggest that adults aim for at least 150 minutes of moderate-intensity activity a week, plus muscle-strengthening activities on two or more days. Recommendations differ between countries and between people.",
+      "points": [
+        "Start gently and build up gradually.",
+        "Choose activities you enjoy so you can keep doing them.",
+        "Break up long periods of sitting with short walks or stretches.",
+        "Any movement is better than none."
+      ],
+      "when_to_seek_care": "Check with a healthcare professional before starting a new programme if you have a heart or lung condition, chest pain or dizziness with effort, joint problems, are pregnant, or have not been active for a long time."
+    },
+    {
+      "id": "balanced-eating",
+      "title": "Balanced eating",
+      "keywords": ["diet", "healthy eating", "balanced diet", "nutrition", "healthy food", "what to eat", "vegetables", "fruit"],
+      "summary": "A balanced eating pattern usually includes plenty of vegetables and fruit, whole grains, pulses such as beans and lentils, nuts, and moderate amounts of protein foods, while limiting highly processed foods, sugary drinks and excess salt.",
+      "points": [
+        "Include a variety of foods, not just a few favourites.",
+        "Pay attention to portion sizes.",
+        "Cooking at home makes it easier to control salt, sugar and fat.",
+        "Read food labels when you can."
+      ],
+      "when_to_seek_care": "If you have a medical condition, a food allergy, are pregnant, or are worried about your weight, ask a doctor or a registered dietitian for advice that fits you."
+    },
+    {
+      "id": "hydration",
+      "title": "Hydration",
+      "keywords": ["hydration", "hydrated", "dehydration", "dehydrated", "drink water", "water intake", "how much water"],
+      "summary": "Water is needed for normal body function. How much each person needs depends on climate, activity, age, health conditions and medicines, so there is no single amount that suits everyone. Thirst and pale yellow urine are commonly used as simple everyday guides.",
+      "points": [
+        "Drink fluids regularly through the day, especially in hot weather or during exercise.",
+        "Water, and drinks such as milk or unsweetened tea, all count.",
+        "Limit sugary drinks."
+      ],
+      "when_to_seek_care": "If you have a heart, kidney or other condition that affects fluids, ask your clinician how much to drink. Seek medical advice if you cannot keep fluids down or have signs of dehydration such as very dark urine, dizziness or confusion."
+    },
+    {
+      "id": "stress-wellbeing",
+      "title": "Stress and mental wellbeing",
+      "keywords": ["stress", "stressed", "anxiety", "anxious", "low mood", "mental health", "feeling down", "burnout", "worried"],
+      "summary": "Everyone feels stressed or low at times. Ongoing stress, anxiety or low mood can affect sleep, appetite, concentration and relationships.",
+      "points": [
+        "Regular physical activity and enough sleep can help.",
+        "Talk with people you trust about how you feel.",
+        "Take short breaks and make time for activities you enjoy.",
+        "Limit alcohol, which can make low mood and anxiety worse."
+      ],
+      "when_to_seek_care": "If stress, anxiety or low mood is getting in the way of daily life, lasts for weeks, or you have thoughts of harming yourself, contact a mental health professional or local health services. If you may be in immediate danger, contact your local emergency services right away."
+    },
+    {
+      "id": "hand-hygiene",
+      "title": "Hand hygiene",
+      "keywords": ["hand hygiene", "handwashing", "hand washing", "wash my hands", "wash your hands", "wash hands", "sanitiser", "sanitizer", "hand sanitiser", "hand sanitizer"],
+      "summary": "Washing hands with soap and water helps reduce the spread of many infections.",
+      "points": [
+        "Wet your hands, apply soap and rub all surfaces, including between the fingers and under the nails, for about 20 seconds.",
+        "Rinse well and dry with a clean towel or air dryer.",
+        "Wash after using the toilet, before eating or preparing food, and after coughing, sneezing or caring for someone who is ill.",
+        "An alcohol-based hand sanitiser can be used when soap and water are not available and hands are not visibly dirty."
+      ],
+      "when_to_seek_care": "If frequent handwashing leaves your skin sore or cracked, ask a pharmacist or doctor about gentle products and skin care."
+    },
+    {
+      "id": "vaccination",
+      "title": "Vaccination",
+      "keywords": ["vaccine", "vaccines", "vaccination", "vaccinations", "immunisation", "immunization", "jab", "booster"],
+      "summary": "Vaccines prepare the immune system to recognise certain germs and are used to help prevent serious infections. Recommended vaccines differ between countries and depend on age, health conditions and pregnancy.",
+      "points": [
+        "Keep a record of the vaccines you and your family have had.",
+        "Your national or local public health authority publishes the recommended schedule.",
+        "Mild side effects such as a sore arm or a short-lived fever can happen.",
+        "Many vaccines also help protect the people around you."
+      ],
+      "when_to_seek_care": "Ask a doctor, nurse or pharmacist which vaccines are recommended for you, especially if you are pregnant, have a weakened immune system or a long-term condition, or have had a severe allergic reaction to a vaccine before."
+    },
+    {
+      "id": "blood-pressure",
+      "title": "Blood pressure",
+      "keywords": ["blood pressure", "hypertension", "high bp", "low bp", "bp reading", "systolic", "diastolic", "mmhg"],
+      "summary": "Blood pressure is the force of blood pushing against the walls of the arteries. It is written as two numbers (systolic over diastolic) and measured in mmHg. High blood pressure often causes no symptoms, which is why it is measured regularly. What counts as healthy or high depends on guidelines, age and health conditions, so HealthAI does not label individual readings.",
+      "points": [
+        "Rest quietly for a few minutes before measuring, sit with your back supported and your arm at heart level.",
+        "Measure at similar times of day and write the readings down to share with your clinician.",
+        "General habits that support healthy blood pressure include less salt, regular activity, not smoking, limiting alcohol and a healthy weight."
+      ],
+      "when_to_seek_care": "Discuss readings that worry you, or a diagnosis of high or low blood pressure, with a clinician. Seek emergency care for chest pain, trouble breathing, sudden confusion, weakness or a severe headache, especially along with a very high reading."
+    },
+    {
+      "id": "cholesterol",
+      "title": "Cholesterol",
+      "keywords": ["cholesterol", "ldl", "hdl", "lipid", "lipids", "triglycerides"],
+      "summary": "Cholesterol is a fatty substance in the blood. The body needs some, but high levels of certain types are linked with heart and blood-vessel disease. A blood test is the only way to find out your levels.",
+      "points": [
+        "Eating patterns rich in vegetables, fruit, whole grains and pulses, regular activity and not smoking all support healthy cholesterol.",
+        "Family history can matter, so tell your clinician if close relatives had early heart disease.",
+        "What counts as a healthy level depends on your overall risk, so targets are personal."
+      ],
+      "when_to_seek_care": "Ask a clinician whether and how often you should be tested, and what your results mean for you. Decisions about medicines for cholesterol must be made with a clinician."
+    },
+    {
+      "id": "blood-sugar",
+      "title": "Blood sugar and diabetes",
+      "keywords": ["diabetes", "blood sugar", "blood glucose", "glucose", "insulin", "hba1c", "prediabetes", "hyperglycemia", "hypoglycemia"],
+      "summary": "Blood glucose (sugar) is the body's main fuel. Diabetes is a group of conditions in which the body cannot keep blood glucose in a healthy range. Type 1, type 2 and gestational diabetes are different conditions. Common symptoms include feeling very thirsty, passing urine often, tiredness and blurred vision, but some people have no symptoms at first, so testing is needed for a diagnosis.",
+      "points": [
+        "Regular check-ups and blood tests are how diabetes and prediabetes are found.",
+        "A balanced diet, regular activity and a healthy weight can lower the risk of type 2 diabetes.",
+        "People with diabetes should follow the plan agreed with their care team."
+      ],
+      "when_to_seek_care": "See a clinician if you have symptoms or risk factors such as a family history or excess weight. Decisions about insulin or other diabetes medicines, including doses, must come from a clinician. Seek urgent care if a person with diabetes is very drowsy, confused, vomiting or breathing fast."
+    },
+    {
+      "id": "cold-and-flu",
+      "title": "Colds and flu",
+      "keywords": ["common cold", "a cold", "cold and flu", "flu", "influenza", "cough", "coughing", "sore throat", "runny nose", "sneezing"],
+      "summary": "Colds and influenza (flu) are viral infections of the nose, throat and lungs. They share symptoms such as cough, sore throat, runny nose and tiredness. Flu often starts more suddenly and can feel more severe.",
+      "points": [
+        "Rest and drink plenty of fluids.",
+        "Antibiotics do not work against viruses such as those that cause colds and flu.",
+        "Wash hands often and cover coughs and sneezes to avoid spreading infection.",
+        "Stay home while you are unwell if you can."
+      ],
+      "when_to_seek_care": "Seek medical advice if symptoms last much longer than expected, get worse after starting to improve, or come with trouble breathing, chest pain, confusion or a high fever that does not settle. Older adults, babies, pregnant people and people with long-term conditions should seek advice early. Ask a pharmacist before taking any medicine."
+    },
+    {
+      "id": "fever",
+      "title": "Fever",
+      "keywords": ["fever", "high temperature", "feverish"],
+      "summary": "A fever is a body temperature higher than usual and is often a sign that the body is fighting an infection. It is a symptom rather than a disease. What counts as a fever depends on how and where temperature is measured, and on age.",
+      "points": [
+        "Rest and drink fluids.",
+        "Wear light clothing and keep the room comfortable.",
+        "Note how long the fever has lasted and any other symptoms, to tell a clinician."
+      ],
+      "when_to_seek_care": "Contact a healthcare professional promptly for a fever in a young baby, a fever that lasts several days or keeps coming back, or a fever with a stiff neck, severe headache, rash, confusion, trouble breathing or a seizure. Ask a pharmacist or doctor about medicines to lower a fever; HealthAI does not give medicine advice or doses."
+    },
+    {
+      "id": "headache",
+      "title": "Headache",
+      "keywords": ["headache", "headaches", "migraine", "head pain", "head hurts"],
+      "summary": "Headaches are common and have many causes, including tension, dehydration, lack of sleep, eye strain and infections. Most are not caused by serious disease, but some need urgent attention. Migraine is a different condition that can cause severe headaches along with other symptoms such as nausea or sensitivity to light.",
+      "points": [
+        "Rest, drink fluids and try to keep regular sleep and meals.",
+        "Keep a diary of when headaches happen to spot patterns.",
+        "Ask a pharmacist before taking pain relief, especially if you take other medicines."
+      ],
+      "when_to_seek_care": "Get emergency help for a sudden, very severe headache, a headache after a head injury, or a headache with fever and a stiff neck, confusion, weakness, trouble speaking, vision changes or a seizure. See a clinician for headaches that are new, getting worse or happening often."
+    },
+    {
+      "id": "medication-safety",
+      "title": "Medication safety",
+      "keywords": ["medication", "medications", "medicine", "medicines", "tablet", "tablets", "pills", "dose", "dosage", "side effects", "drug interaction", "antibiotics", "painkillers"],
+      "summary": "Medicines can help, but they can also cause side effects and can interact with other medicines, supplements and some foods.",
+      "points": [
+        "Read the label and the information leaflet, and take medicines only as directed.",
+        "Keep an up-to-date list of everything you take, including supplements, and share it with your doctor or pharmacist.",
+        "Do not share prescription medicines, and do not stop a prescribed medicine suddenly without asking the prescriber.",
+        "Store medicines safely, out of the reach of children."
+      ],
+      "when_to_seek_care": "For any question about which medicine to take or how much, ask your doctor or pharmacist. HealthAI does not recommend medicines or doses. If someone has taken too much of a medicine or has a severe allergic reaction, contact your local emergency services or a poison information service immediately."
+    },
+    {
+      "id": "tobacco-alcohol",
+      "title": "Tobacco and alcohol",
+      "keywords": ["smoking", "smoke", "tobacco", "cigarette", "cigarettes", "vaping", "quit smoking", "alcohol", "drinking alcohol", "drinking too much"],
+      "summary": "Tobacco use harms almost every organ in the body and is a leading cause of preventable disease. Drinking alcohol is linked to many health problems, and guidance on lower-risk drinking differs between countries. Cutting down or stopping brings health benefits at any age.",
+      "points": [
+        "Support makes quitting more likely to succeed: ask a clinician, a pharmacist or a local stop-smoking service.",
+        "Many people need several attempts to quit, and that is normal.",
+        "If you drink alcohol, many guidelines advise keeping it low and having alcohol-free days."
+      ],
+      "when_to_seek_care": "Ask a doctor or local support service for help with quitting or cutting down. Do not suddenly stop heavy, long-term drinking without medical advice, because withdrawal can be dangerous."
+    }
+  ]
+}
