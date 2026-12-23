@@ -1,7 +1,7 @@
 # HealthAI – Project Documentation
 
 **Project:** HealthAI – Intelligent Healthcare Assistant
-**Author:** [Your name] **Course / institution:** [course name, college]
+**Author:** Pavani **Course / institution:** SmartInternz (SmartBridge) virtual internship, Generative AI with IBM
 **Technology:** Python, Streamlit, SQLite, Pandas, Plotly (optional AI model: IBM Granite via Ollama)
 
 > HealthAI is an educational application. It does not diagnose, treat or prescribe, and it is not a
@@ -133,8 +133,7 @@ python -m pytest -q
 valid and invalid sample reports; assistant answers, unknown-topic reply, emergency notice, support message and saved
 history; Health Guides in built-in mode; privacy page deletion.
 
-**Live AI provider test:** [fill in: e.g. "Ollama with granite3.3:2b answered on <date>" or "not performed; the AI path
-is covered only by automated tests with fake providers"].
+**Live AI provider test:** Not performed at the time of writing. The AI path is covered only by automated tests with fake providers.
 
 ## 10. How to run
 
@@ -158,7 +157,7 @@ Login and encrypted storage, clinician-reviewed content, OCR for scanned reports
 
 ## 13. Acknowledgements
 
-[Edit this to list any tools, tutorials or assistance you used, as your course requires.]
+The project brief and the IBM Granite model come from the SmartInternz (SmartBridge) virtual internship, Generative AI with IBM. IBM Granite 3.3 2B is supported as an optional local provider through Ollama. The design, code, tests and documentation were developed with the help of an AI assistant (Claude, by Anthropic); the author ran and tested the result on a Windows 11 laptop. The project is built with open-source software: Python, Streamlit, SQLite, pandas, Plotly, pypdf, python-docx, python-dotenv and pytest.
 
 ## 14. Screenshots
 
