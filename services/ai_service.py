@@ -335,8 +335,27 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: int) -> dict:
 
 # ---------- Providers ----------
 
+def _without_self_harm(messages: list[dict]) -> list[dict]:
+    """Remove self-harm messages and the replies to them, so no provider ever receives them.
+
+    The first answer to such a message is built in, but the exchange is saved in the chat
+    history, so it has to be removed again every time history is prepared.
+    """
+    safe: list[dict] = []
+    skip_reply = False
+    for message in messages:
+        if message["role"] == "user":
+            emergency = check_emergency(message["content"])
+            skip_reply = emergency is not None and emergency.category == "self_harm"
+            if not skip_reply:
+                safe.append(message)
+        elif not skip_reply and SELF_HARM_MESSAGE not in message["content"]:
+            safe.append(message)
+    return safe
+
+
 def recent_history(history) -> list[dict]:
-    """Keep the last few valid messages, starting with a user message."""
+    """Keep the last few valid messages that may be sent, starting with a user message."""
     cleaned = [
         {"role": item["role"], "content": str(item["content"]).strip()}
         for item in (history or [])
@@ -344,7 +363,7 @@ def recent_history(history) -> list[dict]:
         and item.get("role") in ("user", "assistant")
         and str(item.get("content", "")).strip()
     ]
-    recent = cleaned[-MAX_HISTORY_MESSAGES:]
+    recent = _without_self_harm(cleaned)[-MAX_HISTORY_MESSAGES:]
     while recent and recent[0]["role"] != "user":
         recent.pop(0)
     return recent
