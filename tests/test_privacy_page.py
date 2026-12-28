@@ -1,41 +1,39 @@
-"""Headless tests for the Privacy and Data page (Streamlit AppTest). Temporary database only."""
-
-from pathlib import Path
+"""Headless tests for the Privacy and Data page. Temporary database only."""
 
 import pytest
-from streamlit.testing.v1 import AppTest
 
-from database import chat_db, db
+from database import chat_store, records_db, user_data
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-PRIVACY_PAGE = str(PROJECT_ROOT / "pages" / "6_Privacy_and_Data.py")
+PRIVACY_PAGE = "pages/6_Privacy_and_Data.py"
 
 
 @pytest.fixture()
-def seeded_db(monkeypatch, tmp_path) -> Path:
-    """A throwaway database holding one fictional record and one chat exchange."""
-    path = tmp_path / "privacy_page_test.db"
-    monkeypatch.setenv("DATABASE_PATH", str(path))
-    db.init_database(path)
-    db.create_record("Sample record (fictional)", "Vitals", "2026-12-01", db_path=path)
-    chat_db.add_chat_exchange("A question", "An answer", "fallback", db_path=path)
-    return path
+def seeded(user) -> int:
+    records_db.create_record(user["id"], "Sample record (fictional)", "Vitals", "2026-12-01")
+    chat_store.add_chat_exchange(user["id"], "A question", "An answer", "fallback")
+    return user["id"]
 
 
-def test_privacy_page_shows_counts(seeded_db):
-    app = AppTest.from_file(PRIVACY_PAGE, default_timeout=30)
-    app.run()
+def test_privacy_page_shows_counts(signed_in, seeded):
+    app = signed_in(PRIVACY_PAGE)
     assert not app.exception, [error.value for error in app.exception]
     assert app.metric[0].label == "Health records"
     assert app.metric[0].value == "1"
     assert app.metric[1].value == "2"
 
 
-def test_privacy_page_deletes_everything_after_confirmation(seeded_db):
-    app = AppTest.from_file(PRIVACY_PAGE, default_timeout=30)
-    app.run()
-    app.text_input[0].set_value("DELETE").run()
-    app.button[0].click().run()
+def test_privacy_page_deletes_everything_after_confirmation(signed_in, seeded):
+    app = signed_in(PRIVACY_PAGE)
+    app.text_input(key="delete_data_confirm").set_value("DELETE").run()
+    app.button(key="delete_data").click().run()
     assert not app.exception, [error.value for error in app.exception]
-    assert db.count_records(db_path=seeded_db) == 0
-    assert chat_db.count_chat_messages(db_path=seeded_db) == 0
+    assert user_data.export_user_data(seeded) == {"health_records": [], "chat_messages": []}
+
+
+def test_privacy_page_resets_demo_data(signed_in, seeded):
+    app = signed_in(PRIVACY_PAGE)
+    app.checkbox(key="reset_confirm").check().run()
+    app.button(key="reset").click().run()
+    assert not app.exception, [error.value for error in app.exception]
+    assert len(records_db.list_records(seeded)) > 1
+    assert chat_store.list_chat_messages(seeded) == []

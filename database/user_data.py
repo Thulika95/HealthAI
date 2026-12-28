@@ -55,3 +55,13 @@ def reset_demo_data(user_id, url: str | None = None) -> int:
             connection.execute(delete(table).where(table.c.user_id == user_id))
         connection.execute(insert(health_records), rows)
     return len(rows)
+
+
+def delete_user_data(user_id, url: str | None = None) -> dict[str, int]:
+    """Delete this user's records and chat, keeping the account."""
+    user_id = validate_record_id(user_id)
+    with transaction(url, user_id) as connection:
+        return {
+            table.name: connection.execute(delete(table).where(table.c.user_id == user_id)).rowcount
+            for table in (health_records, chat_messages)
+        }

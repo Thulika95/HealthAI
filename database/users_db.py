@@ -43,3 +43,10 @@ def delete_user(user_id, url: str | None = None) -> bool:
     user_id = validate_record_id(user_id)
     with transaction(url, user_id) as connection:
         return connection.execute(delete(users).where(users.c.id == user_id)).rowcount > 0
+
+
+def get_user_by_id(user_id, url: str | None = None) -> dict | None:
+    user_id = validate_record_id(user_id)
+    with transaction(url) as connection:
+        row = connection.execute(select(users).where(users.c.id == user_id)).mappings().first()
+        return dict(row) if row else None

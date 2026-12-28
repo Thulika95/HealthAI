@@ -6,6 +6,7 @@ Educational only: no diagnosis, no medicine advice. What you type is not saved t
 import streamlit as st
 
 from services import ai_service, guide_service
+from utils.auth_guard import require_user
 from utils.ui import setup_page, show_disclaimer
 
 RESULT_KEYS = {"symptom": "result_symptom", "care": "result_care"}
@@ -50,6 +51,7 @@ def main() -> None:
     setup_page("Health Guides", "🧭")
     st.title("🧭 Health Guides")
     show_disclaimer()
+    require_user()
 
     setup = ai_service.load_provider_setup()
     kind, text = guide_service.describe_mode(setup)

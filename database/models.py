@@ -56,3 +56,11 @@ import_log = Table(
     Column("source_sha256", String(64), primary_key=True),
     Column("imported_at", String(19), default=utc_now),
 )
+
+login_attempts = Table(
+    "login_attempts",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("key_hash", String(64)),
+    Column("attempted_at", Double),
+)

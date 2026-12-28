@@ -7,6 +7,7 @@ nothing is sent to an external service, and the text is not interpreted.
 import streamlit as st
 
 from services import report_service
+from utils.auth_guard import require_user
 from utils.ui import setup_page, show_disclaimer
 
 
@@ -49,6 +50,7 @@ def main() -> None:
     setup_page("Medical Reports", "📄")
     st.title("📄 Medical Reports")
     show_disclaimer()
+    require_user()
     show_privacy_notice()
 
     try:

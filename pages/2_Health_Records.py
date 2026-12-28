@@ -4,7 +4,7 @@ from datetime import date
 
 import streamlit as st
 
-from database import db
+from database import db, records_db
 from utils.constants import (
     MAX_MEASUREMENT_NAME_LENGTH,
     MAX_MEASUREMENT_UNIT_LENGTH,
@@ -13,7 +13,8 @@ from utils.constants import (
     RECORD_CATEGORIES,
 )
 from utils.helpers import records_to_dataframe
-from utils.ui import ensure_database, flash, setup_page, show_disclaimer, show_flash
+from utils.auth_guard import require_user
+from utils.ui import flash, setup_page, show_disclaimer, show_flash
 from utils.validators import ValidationError
 
 MIN_DATE = date(1900, 1, 1)
@@ -97,7 +98,7 @@ def render_view_tab() -> None:
     """List saved records, optionally filtered by category."""
     choice = st.selectbox("Filter by category", ["All"] + RECORD_CATEGORIES, key="view_filter")
     try:
-        records = db.list_records(category=None if choice == "All" else choice)
+        records = records_db.list_records(USER_ID, category=None if choice == "All" else choice)
     except db.DatabaseError as error:
         st.error(str(error))
         return
@@ -110,7 +111,7 @@ def render_view_tab() -> None:
 
 def render_add_tab() -> None:
     """Form for creating a record. The form resets itself after a successful save."""
-    st.caption("Stored only in a local file on this computer. Use fictional data for demos.")
+    st.caption("Saved to your account. Use fictional data only.")
     version = st.session_state.setdefault("add_form_version", 0)
     with st.form(f"add_form_{version}"):
         fields = record_form_fields(f"add{version}")
@@ -118,7 +119,7 @@ def render_add_tab() -> None:
     if not submitted:
         return
     try:
-        new_id = db.create_record(**fields)
+        new_id = records_db.create_record(USER_ID, **fields)
     except ValidationError as error:
         show_validation_errors(error)
     except db.DatabaseError as error:
@@ -132,7 +133,7 @@ def render_add_tab() -> None:
 def choose_record(select_key: str, label: str) -> dict | None:
     """Show a dropdown of saved records. Returns the chosen record, or None if there are none."""
     try:
-        records = db.list_records()
+        records = records_db.list_records(USER_ID)
     except db.DatabaseError as error:
         st.error(str(error))
         return None
@@ -158,7 +159,7 @@ def render_edit_tab() -> None:
     if not submitted:
         return
     try:
-        found = db.update_record(record["id"], **fields)
+        found = records_db.update_record(USER_ID, record["id"], **fields)
     except ValidationError as error:
         show_validation_errors(error)
     except db.DatabaseError as error:
@@ -183,7 +184,7 @@ def render_delete_tab() -> None:
     if not st.button("Delete record", type="primary", disabled=not confirmed):
         return
     try:
-        found = db.delete_record(record["id"])
+        found = records_db.delete_record(USER_ID, record["id"])
     except db.DatabaseError as error:
         st.error(str(error))
     else:
@@ -198,7 +199,7 @@ def render_delete_tab() -> None:
 setup_page("Health Records", "📋")
 st.title("📋 Health Records")
 show_disclaimer()
-ensure_database()
+USER_ID = require_user()
 show_flash()
 
 view_tab, add_tab, edit_tab, delete_tab = st.tabs(["View", "Add", "Edit", "Delete"])

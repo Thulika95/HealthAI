@@ -2,9 +2,10 @@
 
 import streamlit as st
 
-from database import db
+from database import db, records_db
 from services import analytics_service as analytics
-from utils.ui import ensure_database, setup_page, show_disclaimer
+from utils.auth_guard import require_user
+from utils.ui import setup_page, show_disclaimer
 
 SOURCE_SAVED = "My saved records"
 SOURCE_SAMPLE = "Sample data (fictional)"
@@ -15,12 +16,12 @@ def format_number(value: float) -> str:
     return f"{value:.10g}"
 
 
-def load_frame(source: str):
+def load_frame(source: str, user_id: int):
     """Load the chosen data source. Returns a table, or None after showing an error."""
     try:
         if source == SOURCE_SAMPLE:
             return analytics.load_sample_frame()
-        return analytics.records_to_frame(db.list_records())
+        return analytics.records_to_frame(records_db.list_records(user_id))
     except (analytics.AnalyticsError, db.DatabaseError) as error:
         st.error(str(error))
         return None
@@ -119,11 +120,11 @@ def main() -> None:
     setup_page("Health Analytics", "📊")
     st.title("📊 Health Analytics")
     show_disclaimer()
-    ensure_database()
+    user_id = require_user()
 
     source = st.radio("Data source", [SOURCE_SAVED, SOURCE_SAMPLE], horizontal=True)
     is_sample = source == SOURCE_SAMPLE
-    frame = load_frame(source)
+    frame = load_frame(source, user_id)
     if frame is None:
         return
 

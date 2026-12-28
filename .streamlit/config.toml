@@ -14,3 +14,7 @@ maxUploadSize = 10
 
 [browser]
 gatherUsageStats = false
+
+[client]
+# Do not show tracebacks in the browser. They still appear in the terminal and server logs.
+showErrorDetails = "none"

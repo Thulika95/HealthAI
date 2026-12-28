@@ -14,7 +14,7 @@ from alembic.config import Config
 from sqlalchemy import inspect, text
 from sqlalchemy.engine import make_url
 
-from database import chat_db, chat_store, db, engine, records_db, user_data, users_db
+from database import attempts_db, chat_db, chat_store, db, engine, records_db, user_data, users_db
 from scripts import backup_sqlite, import_sqlite
 from utils.validators import ValidationError
 
@@ -146,7 +146,7 @@ def test_migrations_keep_data_when_run_again(two_users, urls):
 
 def test_migrations_create_and_remove_tables(urls):
     owner = urls[0]
-    tables = {"users", "health_records", "chat_messages", "import_log"}
+    tables = {"users", "health_records", "chat_messages", "import_log", "login_attempts"}
     assert tables <= set(inspect(engine.get_engine(owner)).get_table_names())
     migrate(owner, "base")
     assert not tables & set(inspect(engine.get_engine(owner)).get_table_names())
@@ -225,3 +225,14 @@ def test_failed_import_saves_nothing(old_database, two_users, tmp_path, monkeypa
             old_database, "user_b", True, True, url, backup_folder=tmp_path / "backups"
         )
     assert snapshot(url, b) == {"health_records": [], "chat_messages": []}
+
+
+def test_rate_limit_storage(urls):
+    url = urls[1]  # the restricted application role on PostgreSQL
+    first = attempts_db.reserve("key", 2, 60, 1000.0, url)
+    assert first and attempts_db.reserve("key", 2, 60, 1001.0, url)
+    assert attempts_db.reserve("key", 2, 60, 1002.0, url) is None
+    assert attempts_db.reserve("other", 2, 60, 1002.0, url)
+    attempts_db.release(first, url)
+    assert attempts_db.reserve("key", 2, 60, 1003.0, url)
+    assert attempts_db.reserve("key", 2, 60, 2000.0, url)  # old attempts expire

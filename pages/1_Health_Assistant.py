@@ -6,9 +6,10 @@ database and can be deleted from this page.
 
 import streamlit as st
 
-from database import chat_db, db
+from database import chat_store, db
 from services import ai_service
-from utils.ui import ensure_database, flash, setup_page, show_disclaimer, show_flash
+from utils.auth_guard import require_user
+from utils.ui import flash, setup_page, show_disclaimer, show_flash
 from utils.validators import ValidationError
 
 HISTORY_LIMIT = 50
@@ -67,8 +68,8 @@ def handle_question(question: str, messages: list[dict], setup: ai_service.Provi
         reply = ai_service.get_answer(clean_question, history, setup.provider)
 
     try:
-        chat_db.add_chat_exchange(
-            clean_question, reply.display_text, reply.source_kind, reply.source_label
+        chat_store.add_chat_exchange(
+            USER_ID, clean_question, reply.display_text, reply.source_kind, reply.source_label
         )
     except (db.DatabaseError, ValidationError) as error:
         st.error(f"The answer could not be saved: {error}")
@@ -84,8 +85,8 @@ def render_history_controls() -> None:
     version = st.session_state.setdefault("clear_chat_version", 0)
     with st.expander("Chat history and privacy"):
         st.write(
-            "Your conversation is saved as plain text in the local database file on this computer "
-            "so it is still here after a restart. Anyone with access to this computer can read it."
+            "Your conversation is saved as plain text in your account. Other users cannot see it, "
+            "but whoever runs this app can access the database."
         )
         confirmed = st.checkbox(
             "I understand this permanently deletes the saved conversation.",
@@ -93,7 +94,7 @@ def render_history_controls() -> None:
         )
         if st.button("Delete chat history", disabled=not confirmed):
             try:
-                removed = chat_db.delete_all_chat_messages()
+                removed = chat_store.delete_chat_messages(USER_ID)
             except db.DatabaseError as error:
                 st.error(str(error))
                 return
@@ -107,14 +108,15 @@ def main() -> None:
     setup_page("Health Assistant", "🤖")
     st.title("🤖 Health Assistant")
     show_disclaimer()
-    ensure_database()
+    global USER_ID
+    USER_ID = require_user()
     show_flash()
 
     setup = ai_service.load_provider_setup()
     show_mode_banner(setup)
 
     try:
-        messages = chat_db.list_chat_messages(limit=HISTORY_LIMIT)
+        messages = chat_store.list_chat_messages(USER_ID, limit=HISTORY_LIMIT)
     except db.DatabaseError as error:
         st.error(str(error))
         return

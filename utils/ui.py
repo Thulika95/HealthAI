@@ -9,8 +9,8 @@ import streamlit as st
 from database import db
 
 DISCLAIMER_TEXT = (
-    "**Educational use only.** HealthAI does not diagnose, treat or prescribe and "
-    "is not a substitute for professional medical advice. In an emergency, contact "
+    "**Educational prototype. Use fictional data only.** HealthAI does not diagnose, "
+    "treat or prescribe and is not a substitute for professional medical advice. In an emergency, contact "
     "your local emergency services immediately."
 )
 
