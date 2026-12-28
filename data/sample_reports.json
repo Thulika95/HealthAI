@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Sample 1: routine blood test (fictional)",
+    "text": "FICTIONAL SAMPLE REPORT - NOT A REAL PERSON\nPatient: Sample Person A\nTest: Routine blood panel\n\nHaemoglobin: 13.8 g/dL\nFasting glucose: 92 mg/dL\nTotal cholesterol: 182 mg/dL\n\nComment: Demonstration text only."
+  },
+  {
+    "title": "Sample 2: clinic visit summary (fictional)",
+    "text": "FICTIONAL SAMPLE REPORT - NOT A REAL PERSON\nPatient: Sample Person B\nVisit: General check-up\n\nBlood pressure: 118/76 mmHg\nPulse: 72 beats per minute\nWeight: 68 kg\n\nNotes: Demonstration text only."
+  }
+]

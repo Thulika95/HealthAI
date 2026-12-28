@@ -47,3 +47,11 @@ def show_flash() -> None:
     kind, message = item
     show = {"success": st.success, "error": st.error, "info": st.info}.get(kind, st.info)
     show(message)
+
+
+def show_fictional_warning() -> None:
+    """Shown wherever the user can type something that is saved or sent."""
+    st.warning(
+        "**Fictional data only.** Never enter real patient information, names, contact details "
+        "or ID numbers. The app can block only some obvious identifiers."
+    )

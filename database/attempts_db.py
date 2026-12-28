@@ -1,4 +1,4 @@
-"""Storage for rate limiting. No usernames or IP addresses are stored, only hashes of keys."""
+"""Storage for rate limiting (login, invite code and AI calls). No usernames or IP addresses are stored, only hashes of keys."""
 
 import hashlib
 
@@ -6,6 +6,9 @@ from sqlalchemy import delete, func, insert, select
 
 from database.engine import transaction
 from database.models import login_attempts as attempts
+
+
+MAX_WINDOW_SECONDS = 24 * 60 * 60
 
 
 def _hash(key: str) -> str:
@@ -16,7 +19,14 @@ def reserve(key: str, limit: int, window_seconds: int, now: float, url: str | No
     """Count this attempt. Returns its id, or None if the key already used up its limit."""
     key_hash = _hash(key)
     with transaction(url) as connection:
-        connection.execute(delete(attempts).where(attempts.c.attempted_at < now - window_seconds))
+        # Expire this key's old rows. Other keys may use longer windows, so only
+        # rows older than the longest window (one day) are removed for everyone.
+        connection.execute(
+            delete(attempts).where(
+                ((attempts.c.key_hash == key_hash) & (attempts.c.attempted_at < now - window_seconds))
+                | (attempts.c.attempted_at < now - MAX_WINDOW_SECONDS)
+            )
+        )
         new_id = connection.execute(
             insert(attempts).values(key_hash=key_hash, attempted_at=now)
         ).inserted_primary_key[0]

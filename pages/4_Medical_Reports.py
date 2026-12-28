@@ -4,11 +4,17 @@ The file is processed in memory only. Nothing is saved to disk or to the databas
 nothing is sent to an external service, and the text is not interpreted.
 """
 
+import json
+from pathlib import Path
+
 import streamlit as st
 
 from services import report_service
 from utils.auth_guard import require_user
+from utils.config import is_cloud
 from utils.ui import setup_page, show_disclaimer
+
+SAMPLES_PATH = Path(__file__).resolve().parent.parent / "data" / "sample_reports.json"
 
 
 def show_privacy_notice() -> None:
@@ -45,12 +51,27 @@ def show_result(result: report_service.ExtractionResult) -> None:
     )
 
 
+def show_samples() -> None:
+    """Cloud mode: no upload control at all, only built-in fictional reports."""
+    st.info(
+        "**Demo mode:** file upload is switched off so that real medical documents cannot be "
+        "sent to this website. Choose a fictional sample."
+    )
+    samples = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))
+    choice = st.selectbox("Sample report", [s["title"] for s in samples], key="sample_report")
+    text = next(s["text"] for s in samples if s["title"] == choice)
+    st.text_area("Report text (fictional)", value=text, height=320, disabled=True)
+
+
 def main() -> None:
     """Build the Medical Reports page."""
     setup_page("Medical Reports", "📄")
     st.title("📄 Medical Reports")
     show_disclaimer()
     require_user()
+    if is_cloud():
+        show_samples()
+        return
     show_privacy_notice()
 
     try:

@@ -5,6 +5,7 @@ from datetime import date
 import streamlit as st
 
 from database import db, records_db
+from services import privacy_service
 from utils.constants import (
     MAX_MEASUREMENT_NAME_LENGTH,
     MAX_MEASUREMENT_UNIT_LENGTH,
@@ -14,11 +15,20 @@ from utils.constants import (
 )
 from utils.helpers import records_to_dataframe
 from utils.auth_guard import require_user
-from utils.ui import flash, setup_page, show_disclaimer, show_flash
+from utils.ui import show_fictional_warning, flash, setup_page, show_disclaimer, show_flash
 from utils.validators import ValidationError
 
 MIN_DATE = date(1900, 1, 1)
 MAX_DATE = date(2100, 12, 31)
+
+
+def refuse_identifiers(fields: dict) -> None:
+    """Raise ValidationError if any typed text looks like it identifies someone."""
+    found = privacy_service.find_identifiers(
+        fields.get("title"), fields.get("notes"), fields.get("measurement_name"), fields.get("measurement_unit")
+    )
+    if found:
+        raise ValidationError([privacy_service.refusal_message(found)])
 
 
 def show_validation_errors(error: ValidationError) -> None:
@@ -119,6 +129,7 @@ def render_add_tab() -> None:
     if not submitted:
         return
     try:
+        refuse_identifiers(fields)
         new_id = records_db.create_record(USER_ID, **fields)
     except ValidationError as error:
         show_validation_errors(error)
@@ -159,6 +170,7 @@ def render_edit_tab() -> None:
     if not submitted:
         return
     try:
+        refuse_identifiers(fields)
         found = records_db.update_record(USER_ID, record["id"], **fields)
     except ValidationError as error:
         show_validation_errors(error)
@@ -200,6 +212,7 @@ setup_page("Health Records", "📋")
 st.title("📋 Health Records")
 show_disclaimer()
 USER_ID = require_user()
+show_fictional_warning()
 show_flash()
 
 view_tab, add_tab, edit_tab, delete_tab = st.tabs(["View", "Add", "Edit", "Delete"])

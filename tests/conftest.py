@@ -18,6 +18,7 @@ def app_db(monkeypatch, tmp_path) -> str:
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.delenv("TRUST_CLIENT_IP", raising=False)
     monkeypatch.setenv("AI_PROVIDER", "fallback")
+    monkeypatch.setenv("APP_MODE", "local")
     upgrade_local()
     return url
 

@@ -66,7 +66,7 @@ NO_TOPIC_SYMPTOM_TEXT = (
     "and any other symptoms.\n"
     "- Note any medicines or supplements you take and any long-term conditions.\n"
     "- Share these notes with a doctor, nurse or pharmacist.\n\n"
-    "Connect an AI provider in the .env file to get a general explanation of common possible causes."
+    "An AI provider, when connected, can give a general explanation of common possible causes."
 )
 
 

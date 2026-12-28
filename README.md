@@ -115,11 +115,20 @@ service with fake providers, and the Streamlit pages. No test calls a real AI se
 
 ## Privacy
 
-Everything is stored in a local SQLite file on your computer, **without encryption and without a login**.
-Only the health records you add and your assistant chat history are saved. You can delete everything on the
-Privacy and Data page; deletion compacts the database file but cannot erase copies elsewhere (backups,
-cloud-synced folders, disk remnants). If you connect an online AI provider, your questions and recent chat
-messages are sent to it, so do not enter personal health details.
+**Educational prototype: use fictional data only.** HealthAI is not a medical device and gives no
+medical advice, diagnosis or treatment.
+
+Each user signs in and can see only their own records and chat history. Data is stored in SQLite
+locally (`data/healthai_v2.db`) or PostgreSQL when deployed, and is not encrypted by the app.
+Whoever runs the app can access the database. With an online AI provider, questions are sent to
+that provider. Identifier blocking catches only some obvious patterns and is not a guarantee.
+
+| Mode | `APP_MODE` | Medical reports |
+|---|---|---|
+| Cloud demo (default) | anything except `local` | Built-in fictional samples, no upload |
+| Local | `local` | PDF/DOCX upload, processed in memory |
+
+Registration needs `INVITE_CODE`. Back up the old database with `python -m scripts.backup_sqlite`.
 
 ## Limitations
 
@@ -127,7 +136,7 @@ messages are sent to it, so do not enter personal health details.
   reviewed by a clinician**.
 - The emergency check is keyword-based: it can appear for general questions and can miss unusual wording.
 - Small AI models can be wrong. Answers are labelled and carry a disclaimer, but they are not verified.
-- Single-user, local app: no authentication, no multi-user separation, no encryption at rest.
+- No password reset, and refreshing the browser logs you out. No app-level encryption at rest.
 - No OCR: scanned or image-only documents produce no text. Tables and columns can be extracted out of order.
 - Analytics are descriptive only and do not tell you whether a value is healthy.
 - Tested only on Windows 11. Not deployed.

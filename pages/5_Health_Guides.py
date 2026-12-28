@@ -5,9 +5,10 @@ Educational only: no diagnosis, no medicine advice. What you type is not saved t
 
 import streamlit as st
 
-from services import ai_service, guide_service
+from services import ai_service, guide_service, privacy_service, usage_service
 from utils.auth_guard import require_user
-from utils.ui import setup_page, show_disclaimer
+from utils.config import is_cloud
+from utils.ui import setup_page, show_disclaimer, show_fictional_warning
 
 RESULT_KEYS = {"symptom": "result_symptom", "care": "result_care"}
 
@@ -30,7 +31,13 @@ def render_guide(kind, input_label, placeholder, button_label, runner, provider)
         placeholder=placeholder,
     )
     if st.button(button_label, key=f"run_{kind}", type="primary"):
+        found = privacy_service.find_identifiers(text)
         try:
+            if found:
+                emergency = ai_service.check_emergency(text)
+                if emergency is not None:
+                    st.error(emergency.message)  # safety help is never withheld
+                raise guide_service.GuideInputError(privacy_service.refusal_message(found))
             with st.spinner("Preparing general information..."):
                 st.session_state[result_key] = runner(text, provider)
         except guide_service.GuideInputError as error:
@@ -51,10 +58,13 @@ def main() -> None:
     setup_page("Health Guides", "🧭")
     st.title("🧭 Health Guides")
     show_disclaimer()
-    require_user()
+    user_id = require_user()
+    show_fictional_warning()
 
-    setup = ai_service.load_provider_setup()
+    setup = usage_service.limited_setup(user_id)
     kind, text = guide_service.describe_mode(setup)
+    if is_cloud():
+        text = text.replace(" Connect a provider in the .env file for general explanations.", "")
     (st.warning if kind == "warning" else st.info)(text)
     st.caption(
         "These guides never diagnose and never recommend medicines. "
