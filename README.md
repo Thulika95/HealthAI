@@ -5,7 +5,7 @@
 A multi-user web app for keeping **fictional** health records and reading general health information,
 built with Python, Streamlit, PostgreSQL and the Gemini API.
 
-**Live demo:** `https://YOUR-APP-NAME.streamlit.app` (registration needs an invite code)
+**Live demo:** `https://healthai-x5nx79vfzj9tphg7xkgrbq.streamlit.app/` (registration needs an invite code)
 
 > **Educational prototype. Use fictional data only.** HealthAI is not a medical device and does not
 > diagnose, treat or prescribe. In an emergency, contact your local emergency services.
