@@ -7,8 +7,8 @@ textColor = "#1F2937"
 font = "sans serif"
 
 [server]
-# Only accept connections from this computer (health data stays private).
-address = "localhost"
+# No "address" here: a hosting platform must be able to reach the app.
+# On your own computer run: streamlit run app.py --server.address localhost
 # Upload limit in MB (matches MAX_UPLOAD_MB default).
 maxUploadSize = 10
 

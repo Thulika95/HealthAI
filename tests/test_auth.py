@@ -179,3 +179,12 @@ def test_delete_account_needs_the_password(signed_in):
     app.text_input(key="delete_account_password").set_value(PASSWORD).run()
     app.button(key="delete_account").click().run()
     assert users_db.get_user_by_username("leaver") is None
+
+
+def test_cloud_mode_needs_a_long_invite_code(monkeypatch):
+    monkeypatch.setenv("APP_MODE", "cloud")
+    with pytest.raises(auth.AuthError, match="closed"):
+        register()
+    long_code = "x7Kp2mQ9vL4tR8wZ3nB6"
+    monkeypatch.setenv("INVITE_CODE", long_code)
+    assert register(code=long_code)["username"] == "asha"

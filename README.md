@@ -137,6 +137,8 @@ Registration needs `INVITE_CODE`. Back up the old database with `python -m scrip
 - The emergency check is keyword-based: it can appear for general questions and can miss unusual wording.
 - Small AI models can be wrong. Answers are labelled and carry a disclaimer, but they are not verified.
 - No password reset, and refreshing the browser logs you out. No app-level encryption at rest.
+- Attempt limits apply per browser session (the host reports no visitor IP), so a determined
+  attacker can start new sessions. Use long, unique passwords and a long random invite code.
 - No OCR: scanned or image-only documents produce no text. Tables and columns can be extracted out of order.
 - Analytics are descriptive only and do not tell you whether a value is healthy.
 - Tested only on Windows 11. Not deployed.

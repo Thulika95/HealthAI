@@ -64,3 +64,19 @@ def test_older_safe_messages_fill_the_window():
 def test_unanswered_sensitive_message_does_not_drop_the_next_question():
     history = [{"role": "user", "content": SENSITIVE}, {"role": "user", "content": "Safe question"}]
     assert ai_service.recent_history(history) == [{"role": "user", "content": "Safe question"}]
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    ["I am feeling sucidal", "i feel suidial", "i feel suidal", "i feel sucide", "im feeling sucidial", "i want to commit suside",
+     "i want die", "feeling to die", "i feel like dying", "i wish i was dead"],
+)
+def test_misspelt_and_informal_phrases_never_reach_a_provider(sent, phrase):
+    provider = ai_service.GeminiProvider("test-key", "gemini-test")
+    assert ai_service.get_answer(phrase, [], provider).source_kind == "safety"
+    assert sent == []
+
+
+@pytest.mark.parametrize("text", ["I want to diet", "Does pain subside?", "What is a suede allergy?"])
+def test_ordinary_text_is_not_flagged(text):
+    assert ai_service.check_emergency(text) is None

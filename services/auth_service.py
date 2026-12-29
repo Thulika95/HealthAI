@@ -13,9 +13,11 @@ from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 
 from database import attempts_db, users_db
+from utils.config import is_cloud
 from utils.validators import ValidationError
 
 MIN_PASSWORD, MAX_PASSWORD = 15, 128
+MIN_CLOUD_INVITE = 20  # attempt limits are per browser session, so the code itself must be strong
 WINDOW_SECONDS = 15 * 60
 SESSION_LIMIT = 5  # failed attempts from one browser session
 IP_USER_LIMIT = 5  # failed attempts from one address against one username
@@ -84,7 +86,7 @@ def validate_password(password: str, username: str) -> None:
 
 def register(username, password, confirmation, invite_code, agreed, session_key, ip=None) -> dict:
     expected = os.getenv("INVITE_CODE", "").strip()
-    if not expected:
+    if not expected or (is_cloud() and len(expected) < MIN_CLOUD_INVITE):
         raise AuthError("Registration is closed.")
     reserved = _reserve(_keys("invite", session_key, ip))
     if not hmac.compare_digest(str(invite_code).strip().encode(), expected.encode()):

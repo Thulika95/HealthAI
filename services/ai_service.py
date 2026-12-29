@@ -69,7 +69,7 @@ SELF_HARM_MESSAGE = (
     "I'm really sorry you are going through this. HealthAI is not able to help in a crisis, but "
     "people can.\n\nIf you might act on thoughts of harming yourself, or you are in immediate "
     "danger, contact your local emergency services now (for example 112 in India or the EU, 911 "
-    "in the US, 999 in the UK). If you can, reach out to someone you trust and try not to be "
+    "in the US, 999 in the UK). In India you can also call Tele-MANAS on 14416. If you can, reach out to someone you trust and try not to be "
     "alone. A doctor or a local crisis line can also help."
 )
 
@@ -102,7 +102,11 @@ _URGENT_PATTERNS = [
 _SELF_HARM_PATTERNS = [
     re.compile(pattern)
     for pattern in (
-        r"\bsuicid(e|al)\b",
+        # includes common misspellings such as "sucidal", "sucide" and "suside"
+        r"\bsu+(i[cs]*i?|[cs]+[ie]?)d(e|al|ial)\b",
+        r"\b(feel(ing)?|want(ing)?|wanna|wish(ing)?)( like| to)? (die|dying|dieing)\b",
+        r"\bwish i (was|were) dead\b",
+        r"\bno reason to live\b",
         r"\bkill(ing)? myself\b",
         r"\bend(ing)? my (own )?life\b",
         r"\bwant to die\b",
